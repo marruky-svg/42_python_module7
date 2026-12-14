@@ -1,4 +1,7 @@
-from .folder.package import HealingCreatureFactory as HealFactory
-from .folder.package import TransformCreatureFactory as TransformFactory
+from .folder.package import HealingCreatureFactory, TransformCreatureFactory
+from .folder.package import HealCapability, TransformCapability
 
-__all__ = ["HealFactory", "TransformFactory"]
+__all__ = ["HealingCreatureFactory",
+           "TransformCreatureFactory",
+           "HealCapability",
+           "TransformCapability"]

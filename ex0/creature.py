@@ -3,7 +3,6 @@ from abc import ABC, abstractmethod
 
 class Creature(ABC):
     def __init__(self, name: str, creature_type: str) -> None:
-        super().__init__()
         self.name = name
         self.creature_type = creature_type
 
@@ -16,7 +15,7 @@ class Creature(ABC):
 
 
 class Flamering(Creature):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Flamering", "Fire")
 
     def attack(self) -> str:
@@ -24,7 +23,7 @@ class Flamering(Creature):
 
 
 class Pyrodon(Creature):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Pyrodon", "Fire/Flying")
 
     def attack(self) -> str:
@@ -32,7 +31,7 @@ class Pyrodon(Creature):
 
 
 class Aquabub(Creature):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Aquabub", "Water")
 
     def attack(self) -> str:
@@ -40,7 +39,7 @@ class Aquabub(Creature):
 
 
 class Torragon(Creature):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Torragon", "Water")
 
     def attack(self) -> str:

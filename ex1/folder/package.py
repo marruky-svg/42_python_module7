@@ -4,97 +4,97 @@ from ex0.factory import CreatureFactory
 
 
 class HealCapability(ABC):
-	@abstractmethod
-	def heal(self) -> str:
-		...
+    @abstractmethod
+    def heal(self) -> str:
+        ...
 
 
 class TransformCapability(ABC):
-	def __init__(self) -> None:
-		self._is_transformed = False
+    def __init__(self) -> None:
+        self._is_transformed = False
 
-	@abstractmethod
-	def transform(self) -> str:
-		...
+    @abstractmethod
+    def transform(self) -> str:
+        ...
 
-	@abstractmethod
-	def revert(self) -> str:
-		...
+    @abstractmethod
+    def revert(self) -> str:
+        ...
 
 
 class Sproutling(Creature, HealCapability):
-	def __init__(self) -> None:
-		Creature.__init__(self, "Sproutling", "Grass")
-		HealCapability.__init__(self)
+    def __init__(self) -> None:
+        Creature.__init__(self, "Sproutling", "Grass")
+        HealCapability.__init__(self)
 
-	def attack(self) -> str:
-		return f"{self.name} uses Vine Whip!"
+    def attack(self) -> str:
+        return f"{self.name} uses Vine Whip!"
 
-	def heal(self) -> str:
-		return f"{self.name} heals itself for a small amount"
+    def heal(self) -> str:
+        return f"{self.name} heals itself for a small amount"
 
 
 class Bloomelle(Creature, HealCapability):
-	def __init__(self) -> None:
-		Creature.__init__(self, "Bloomelle", "Grass/Fairy")
-		HealCapability.__init__(self)
+    def __init__(self) -> None:
+        Creature.__init__(self, "Bloomelle", "Grass/Fairy")
+        HealCapability.__init__(self)
 
-	def attack(self) -> str:
-		return f"{self.name} uses Petal Dance!"
+    def attack(self) -> str:
+        return f"{self.name} uses Petal Dance!"
 
-	def heal(self) -> str:
-		return f"{self.name} heals itself for a small amount"
+    def heal(self) -> str:
+        return f"{self.name} heals itself and others for a large amount"
 
 
 class Shiftling(Creature, TransformCapability):
-	def __init__(self) -> None:
-		Creature.__init__(self, "Shiftling", "Normal")
-		TransformCapability.__init__(self)
+    def __init__(self) -> None:
+        Creature.__init__(self, "Shiftling", "Normal")
+        TransformCapability.__init__(self)
 
-	def transform(self) -> str:
-		self._is_transformed = True
-		return f"{self.name} shifts into a sharper form!"
+    def transform(self) -> str:
+        self._is_transformed = True
+        return f"{self.name} shifts into a sharper form!"
 
-	def revert(self) -> str:
-		self._is_transformed = False
-		return f"{self.name} returns to normal."
+    def revert(self) -> str:
+        self._is_transformed = False
+        return f"{self.name} returns to normal."
 
-	def attack(self) -> str:
-		if self._is_transformed:
-			return f"{self.name} performs a boosted strike!"
-		return f"{self.name} attacks normally."
+    def attack(self) -> str:
+        if self._is_transformed:
+            return f"{self.name} performs a boosted strike!"
+        return f"{self.name} attacks normally."
 
 
 class Morphagon(Creature, TransformCapability):
-	def __init__(self) -> None:
-		Creature.__init__(self, "Morphagon", "Normal/Dragon")
-		TransformCapability.__init__(self)
+    def __init__(self) -> None:
+        Creature.__init__(self, "Morphagon", "Normal/Dragon")
+        TransformCapability.__init__(self)
 
-	def transform(self) -> str:
-		self._is_transformed = True
-		return f"{self.name} morphs into a dragonic form!"
+    def transform(self) -> str:
+        self._is_transformed = True
+        return f"{self.name} morphs into a dragonic battle form!"
 
-	def revert(self) -> str:
-		self._is_transformed = False
-		return f"{self.name} stabilizes its form."
+    def revert(self) -> str:
+        self._is_transformed = False
+        return f"{self.name} stabilizes its form."
 
-	def attack(self) -> str:
-		if self._is_transformed:
-			return f"{self.name} unleashes a devastating morph strike!"
-		return f"{self.name} attacks normally."
+    def attack(self) -> str:
+        if self._is_transformed:
+            return f"{self.name} unleashes a devastating morph strike!"
+        return f"{self.name} attacks normally."
 
 
 class HealingCreatureFactory(CreatureFactory):
-	def create_base(self) -> Creature:
-		return Sproutling()
+    def create_base(self) -> Creature:
+        return Sproutling()
 
-	def create_evolved(self) -> Creature:
-		return Bloomelle()
+    def create_evolved(self) -> Creature:
+        return Bloomelle()
 
 
 class TransformCreatureFactory(CreatureFactory):
-	def create_base(self) -> Creature:
-		return Shiftling()
+    def create_base(self) -> Creature:
+        return Shiftling()
 
-	def create_evolved(self) -> Creature:
-		return Morphagon()
+    def create_evolved(self) -> Creature:
+        return Morphagon()
