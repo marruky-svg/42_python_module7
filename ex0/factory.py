@@ -14,7 +14,7 @@ class CreatureFactory(ABC):
 
 class FlameFactory(CreatureFactory):
     def create_base(self) -> c.Creature:
-        return c.Flamering()
+        return c.Flameling()
 
     def create_evolved(self) -> c.Creature:
         return c.Pyrodon()

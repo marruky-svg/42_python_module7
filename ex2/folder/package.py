@@ -33,7 +33,7 @@ class AggressiveStrategy(BattleStrategy):
         if not isinstance(creature, TransformCapability):
             name = "aggressive"
             i = f"Invalid Creature '{creature.name}' "
-            txt = i  + f"for this {name} strategy"
+            txt = i + f"for this {name} strategy"
             raise BattleStrategyException(txt)
         print(creature.transform())
         print(creature.attack())
@@ -45,11 +45,10 @@ class DefensiveStrategy(BattleStrategy):
         return isinstance(creature, HealCapability)
 
     def act(self, creature: Creature) -> None:
-        creature_name = creature.__class__.__name__
         if not isinstance(creature, HealCapability):
             name = "defensive"
-            i = f"Invalid Creature '{creature_name}' "
-            txt = i  + f"for this {name} strategy"
+            i = f"Invalid Creature '{creature.name}' "
+            txt = i + f"for this {name} strategy"
             raise BattleStrategyException(txt)
         print(creature.attack())
         print(creature.heal())
